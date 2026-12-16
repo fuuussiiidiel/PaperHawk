@@ -1,0 +1,67 @@
+# Prüfung bei jeder Änderung: Tests, Code-Stil, Sicherheitsanalyse, bekannte Schwachstellen.
+name: Prüfung
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"  # wöchentlich: neue Schwachstellen in unveränderten Abhängigkeiten finden
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: paperhawk-ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Abhängigkeiten (wie im Docker-Image)
+        run: pip install -c requirements.lock ".[dev]" tzdata bandit pip-audit
+      - name: Code-Stil
+        run: ruff check paperhawk tests && ruff format --check paperhawk tests
+      - name: Tests (PostgreSQL)
+        env:
+          PAPERHAWK_TEST_DATABASE_URL: postgresql+psycopg://postgres:paperhawk-ci@localhost:5432/postgres
+        run: pytest -q -p no:cacheprovider
+      - name: Sicherheitsanalyse (bandit)
+        run: bandit -q -r paperhawk -ll -s B104,B501
+      - name: Bekannte Schwachstellen (pip-audit)
+        run: pip-audit -r requirements.lock --progress-spinner off
+
+  docker:
+    # das Image so bauen wie auf dem Server (docker compose build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image bauen
+        run: docker build --pull -t paperhawk:ci .
+      - name: Image prüfen (pg_dump vorhanden, Programm startet)
+        run: docker run --rm --entrypoint sh paperhawk:ci -c "pg_dump --version && paperhawk version"
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --no-fund
+      - name: Bekannte Schwachstellen (npm audit)
+        run: npm audit --audit-level=moderate
+      - name: Typen und Build
+        run: npx tsc -b && npm run build

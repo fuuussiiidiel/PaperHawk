@@ -1,0 +1,39 @@
+# PaperHawk – Beispielkonfiguration
+# Kopieren nach config.yaml und anpassen. config.yaml wird NIE ins Repository übernommen.
+# Pfad der Konfigurationsdatei: Umgebungsvariable PAPERHAWK_CONFIG (Standard: ./config.yaml)
+
+snmp:
+  version: "2c"          # "2c" oder "3"
+  community: "public"    # nur v2c; alternativ Umgebungsvariable PAPERHAWK_SNMP_COMMUNITY
+  port: 161
+  timeout: 2.0           # Sekunden je Anfrage
+  retries: 1
+  # SNMPv3 (authPriv) – vorbereitet, Kennwörter besser per Umgebungsvariable setzen
+  # v3:
+  #   user: "paperhawk"
+  #   auth_protocol: "SHA256"   # MD5 | SHA | SHA224 | SHA256 | SHA384 | SHA512
+  #   auth_password: ""         # PAPERHAWK_SNMP_AUTH_PASSWORD
+  #   priv_protocol: "AES"      # DES | 3DES | AES | AES192 | AES256
+  #   priv_password: ""         # PAPERHAWK_SNMP_PRIV_PASSWORD
+
+profiles:
+  # mitgelieferte Profile (leer = automatisch)
+  builtin_dir: null
+  # eigene/hochgeladene Profile, überschreiben mitgelieferte gleicher id
+  custom_dir: "profiles/custom"
+
+data_dir: "data"
+recordings_dir: "recordings"   # Ablage für paperhawk walk
+
+web:
+  host: "0.0.0.0"
+  port: 8089
+  session_hours: 12        # Anmeldung läuft nach dieser Zeit ab
+  secure_cookies: false    # true, sobald PaperHawk per HTTPS erreichbar ist
+  workers: 0               # Server-Prozesse; 0 = automatisch (Prozessorkerne, höchstens 4)
+
+poller:
+  interval_seconds: 300    # alle Drucker alle 5 Minuten abfragen
+  concurrency: 20          # so viele Drucker gleichzeitig
+  history_minutes: 60      # Verlauf (Zähler, Füllstände) höchstens stündlich speichern
+  history_detail_days: 90  # danach nur ein Verlaufseintrag je Tag (0 = alles behalten)

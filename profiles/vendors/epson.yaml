@@ -1,0 +1,16 @@
+# Herstellerprofil Epson
+# Herstellerspezifische OIDs (Firmware, Farbzähler …) werden erst nach Verifikation an
+# einem echten Gerät ergänzt (Paket 2) – jeweils mit Kommentar: Modell, Firmware, Datum.
+id: epson
+name: Epson
+extends: generic-printer-mib
+priority: 50
+
+detect:
+  sysObjectID_prefix: ["1.3.6.1.4.1.1248"]
+  sysDescr_contains: ["EPSON"]
+
+metrics: {}
+
+web_ui:
+  url: "http://{ip}/"

@@ -1,0 +1,21 @@
+# PaperHawk-Sammler. Liegt als /opt/paperhawk-sammler/docker-compose.yml, der Quellcode in ./app.
+# Der Sammler braucht keine offenen Ports – er verbindet sich nur ausgehend (HTTPS) zum Server.
+services:
+  sammler:
+    build:
+      context: ./app
+      dockerfile: deploy/collector/Dockerfile
+    image: paperhawk-sammler:latest
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    volumes:
+      - ./data:/data           # Schlüssel (collector.json, Rechte 600) und vom Server geladene Profile
+    read_only: true            # Container-Dateisystem schreibgeschützt
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }

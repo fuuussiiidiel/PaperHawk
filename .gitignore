@@ -1,0 +1,43 @@
+# Lokale Werkzeug-Konfiguration (gehört nicht ins Repository)
+CLAUDE.md
+.claude/
+
+# Zugangsdaten / lokale Konfiguration – nie committen
+config.yaml
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Laufzeitdaten
+data/
+recordings/
+logs/
+backups/
+profiles/custom/*
+!profiles/custom/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Editoren / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

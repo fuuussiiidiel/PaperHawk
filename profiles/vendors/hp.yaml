@@ -1,0 +1,38 @@
+# Herstellerprofil HP
+# HP liefert in seinen eigenen OIDs Texte mit dem Präfix 0x01 0x15 – wird automatisch entfernt.
+id: hp
+name: HP
+extends: generic-printer-mib
+priority: 50
+
+detect:
+  sysObjectID_prefix: ["1.3.6.1.4.1.11"]
+  sysDescr_contains: ["Hewlett-Packard", "HP LaserJet", "HP Color LaserJet", "HP OfficeJet", "HP PageWide"]
+
+metrics:
+  # Verifiziert: HP Color LaserJet MFP M476dw, Firmware-Datumscode 20210408, 2026-11-22.
+  # Der Drucker beschreibt den Wert selbst: …1.1.20.6.1.0 = "… Formatter FW".
+  firmware:
+    label: Firmware
+    oid: 1.3.6.1.4.1.11.2.3.9.4.2.1.1.20.7.1.0
+    method: get
+  # Seitenzähler nach Farbe – verifiziert am M476dw (2026-11-22): …4.1.2.5.0 = gesamt (4999),
+  # …4.1.2.6.0 (2090) + …4.1.2.7.0 (2909) = 4999. Zuordnung S/W = 2.6, Farbe = 2.7 (HP-MIB).
+  page_count_mono:
+    label: Seitenzähler Schwarzweiß
+    oid: 1.3.6.1.4.1.11.2.3.9.4.2.1.4.1.2.6.0
+    method: get
+    type: int
+  page_count_color:
+    label: Seitenzähler Farbe
+    oid: 1.3.6.1.4.1.11.2.3.9.4.2.1.4.1.2.7.0
+    method: get
+    type: int
+  # Gleiches Gerät: …1.1.3.1.0 = Produktnummer (z. B. CF387A)
+  product_number:
+    label: Produktnummer
+    oid: 1.3.6.1.4.1.11.2.3.9.4.2.1.1.3.1.0
+    method: get
+
+web_ui:
+  url: "http://{ip}/"

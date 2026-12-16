@@ -1,0 +1,26 @@
+# Herstellerprofil Ricoh
+# Herstellerspezifische OIDs nur nach Verifikation an einem echten Gerät – mit Kommentar
+# (Modell, Firmware, Datum).
+id: ricoh
+name: Ricoh
+extends: generic-printer-mib
+priority: 50
+
+detect:
+  sysObjectID_prefix: ["1.3.6.1.4.1.367"]
+  sysDescr_contains: ["RICOH"]
+
+metrics:
+  # Verifiziert: RICOH SP C361SFNw, 2026-11-25. Systemversion (ricohSysVersion) – dieselbe Zahl
+  # steht in der Systembeschreibung („RICOH SP C361SFNw 1.14 / …“).
+  firmware:
+    label: Firmware
+    oid: 1.3.6.1.4.1.367.3.2.1.1.1.2.0
+    method: get
+
+# Seitenzähler Farbe/Schwarzweiß aus der Ricoh-Zählertabelle (Zuordnung über den Namen)
+plugins:
+  - ricoh
+
+web_ui:
+  url: "http://{ip}/"

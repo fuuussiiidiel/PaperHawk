@@ -1,0 +1,49 @@
+# PaperHawk – docker compose für den Server
+# Liegt als Kopie in /home/paperhawk/docker-compose.yml (siehe deploy/README.md).
+# Alle Daten bleiben als normale Dateien unter /home/paperhawk (keine Docker-Volumes):
+#   postgres/  Datenbank (PostgreSQL)     data/  Schlüssel, Firmware-Dateien
+# Kennwort der Datenbank und Besitzer der Dateien stehen in .env (legt setup.sh an).
+services:
+  db:
+    image: postgres:17
+    container_name: paperhawk-db
+    restart: unless-stopped
+    # mehrere PaperHawk-Prozesse mit je eigenem Verbindungspool
+    command: ["postgres", "-c", "max_connections=200"]
+    # läuft als Besitzer von /home/paperhawk – die Datenbankdateien gehören damit ihm
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      POSTGRES_USER: paperhawk
+      POSTGRES_DB: paperhawk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt in .env – bash app/deploy/setup.sh ausführen}
+      PGDATA: /var/lib/postgresql/data/pgdata
+      TZ: Europe/Berlin
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperhawk -d paperhawk"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    # kein Port nach außen: nur PaperHawk selbst spricht mit der Datenbank
+
+  paperhawk:
+    build: ./app
+    image: paperhawk:latest
+    container_name: paperhawk
+    restart: unless-stopped
+    # Dateien gehören dem Benutzer, dem /home/paperhawk gehört (Werte aus .env)
+    user: "${PUID:-1000}:${PGID:-1000}"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Berlin
+      PAPERHAWK_DATABASE_URL: postgresql+psycopg://paperhawk:${POSTGRES_PASSWORD}@db:5432/paperhawk
+    ports:
+      - "8089:8089"
+      - "8443:8443"   # HTTPS für Sammler (mit Client-Zertifikat, eigene CA: System → Zertifikate)
+      - "8444:8444"   # HTTPS für den Browser (gleiches Zertifikat, ohne Frage nach Client-Zertifikat)
+    volumes:
+      - ./:/paperhawk

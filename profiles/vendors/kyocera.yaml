@@ -1,0 +1,41 @@
+# Herstellerprofil Kyocera – auch baugleiche Geräte von TA Triumph-Adler und UTAX
+# (alle unter der Kyocera-Kennung 1.3.6.1.4.1.1347).
+# Achtung: Manche Geräte melden per SNMPv3 sysObjectID 0.0 und als sysDescr nur „Linux …“
+# (verifiziert: UTAX P-4531i MFP) – deshalb zusätzlich Erkennung über den Herstellerzweig.
+id: kyocera
+name: Kyocera / Triumph-Adler / UTAX
+extends: generic-printer-mib
+priority: 50
+
+detect:
+  sysObjectID_prefix: ["1.3.6.1.4.1.1347"]
+  sysDescr_contains: ["KYOCERA", "UTAX", "TA Triumph-Adler"]
+  oid_present: ["1.3.6.1.4.1.1347.43.5.1"]
+
+metrics:
+  # Verifiziert: UTAX P-4531i MFP (= ECOSYS M3145idn), 2026-11-23.
+  # Firmware-Tabelle: erster Eintrag = System-Firmware (2V2_S000.003.105), danach Engine u. a.
+  firmware:
+    label: Firmware (System)
+    oid: 1.3.6.1.4.1.1347.43.5.4.1.5
+    method: walk
+    aggregate: first_nonempty
+  # Gleiches Gerät: …43.5.1.1.36 = Kyocera-Grundmodell eines OEM-Geräts („ECOSYS M3145idn“)
+  base_model:
+    label: Baugleich mit
+    oid: 1.3.6.1.4.1.1347.43.5.1.1.36
+    method: walk
+    aggregate: first_nonempty
+  # Gleiches Gerät: …43.18.2.1.2 = Text im Bedienfeld („Ruhemodus...“, „Bereit“ …)
+  panel_message:
+    label: Anzeige am Gerät
+    oid: 1.3.6.1.4.1.1347.43.18.2.1.2
+    method: walk
+    aggregate: first_nonempty
+
+# Seitenzähler Farbe/Schwarzweiß aus der Kyocera-Zählertabelle (verifiziert: TA 5008ci)
+plugins:
+  - kyocera
+
+web_ui:
+  url: "https://{ip}/"

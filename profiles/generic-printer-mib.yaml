@@ -1,0 +1,162 @@
+# Basisprofil: liest alles, was die Standards hergeben.
+#   RFC 1213 (MIB-II), RFC 2790 (Host-Resources-MIB), RFC 3805 (Printer-MIB v2),
+#   RFC 4133 (ENTITY-MIB)
+# Herstellerprofile erben hiervon (extends: generic-printer-mib).
+id: generic-printer-mib
+name: Generischer Drucker (Printer-MIB)
+description: Standard-MIBs, passt auf jeden SNMP-fähigen Drucker
+priority: 0
+
+detect:
+  fallback: true
+
+metrics:
+  # ---------------------------------------------------------------- System
+  sys_descr:
+    label: Systembeschreibung
+    oid: 1.3.6.1.2.1.1.1.0
+  sys_object_id:
+    label: sysObjectID
+    oid: 1.3.6.1.2.1.1.2.0
+    type: oid
+  uptime:
+    label: Laufzeit
+    oid: 1.3.6.1.2.1.1.3.0
+    type: int
+    scale: 0.01          # TimeTicks (1/100 s) -> Sekunden
+    unit: s
+  sys_contact:
+    label: Kontakt
+    oid: 1.3.6.1.2.1.1.4.0
+  hostname:
+    label: Hostname
+    oid: 1.3.6.1.2.1.1.5.0
+  sys_location:
+    label: Standort
+    oid: 1.3.6.1.2.1.1.6.0
+
+  # ---------------------------------------------------------------- Gerät
+  model:
+    label: Modell
+    oid: 1.3.6.1.2.1.25.3.2.1.3        # hrDeviceDescr
+    method: walk
+    aggregate: first_nonempty
+  printer_name:
+    label: Druckername
+    oid: 1.3.6.1.2.1.43.5.1.1.16       # prtGeneralPrinterName
+    method: walk
+    aggregate: first_nonempty
+  serial:
+    label: Seriennummer
+    oid: 1.3.6.1.2.1.43.5.1.1.17       # prtGeneralSerialNumber
+    method: walk
+    aggregate: first_nonempty
+  mac:
+    label: MAC-Adresse
+    oid: 1.3.6.1.2.1.2.2.1.6           # ifPhysAddress (erste echte Schnittstelle)
+    method: walk
+    type: mac
+    aggregate: first_nonempty
+
+  # Firmware: kein Pflichtfeld der Printer-MIB. ENTITY-MIB wird nicht von allen Geräten
+  # unterstützt – Herstellerprofile überschreiben "firmware" mit verifizierten OIDs.
+  firmware:
+    label: Firmware
+    oid: 1.3.6.1.2.1.47.1.1.1.1.9      # entPhysicalFirmwareRev
+    method: walk
+    aggregate: first_nonempty
+  software_version:
+    label: Software-Version
+    oid: 1.3.6.1.2.1.47.1.1.1.1.10     # entPhysicalSoftwareRev
+    method: walk
+    aggregate: first_nonempty
+
+  # ---------------------------------------------------------------- Zähler
+  # Aufteilung nach Farbe gibt die Printer-MIB nicht her – Herstellerprofile ergänzen
+  # "page_count_mono" und "page_count_color" (Schwarzweißdrucker: nur page_count).
+  page_count:
+    label: Seitenzähler gesamt
+    oid: 1.3.6.1.2.1.43.10.2.1.4       # prtMarkerLifeCount
+    method: walk
+    type: int
+    aggregate: first
+
+  # ---------------------------------------------------------------- Status
+  device_status:
+    label: Gerätestatus
+    oid: 1.3.6.1.2.1.25.3.2.1.5        # hrDeviceStatus
+    method: walk
+    type: int
+    map: {1: unbekannt, 2: läuft, 3: Warnung, 4: Test, 5: ausgefallen}
+  printer_status:
+    label: Druckerstatus
+    oid: 1.3.6.1.2.1.25.3.5.1.1        # hrPrinterStatus
+    method: walk
+    type: int
+    map: {1: sonstiges, 2: unbekannt, 3: bereit, 4: druckt, 5: wärmt auf}
+  error_state:
+    label: Fehler
+    oid: 1.3.6.1.2.1.25.3.5.1.2        # hrPrinterDetectedErrorState
+    method: walk
+    type: bitmask
+    bits:
+      0: Papier fast leer
+      1: Papier leer
+      2: Toner fast leer
+      3: Toner leer
+      4: Klappe offen
+      5: Papierstau
+      6: offline
+      7: Service erforderlich
+      8: Papierfach fehlt
+      9: Ausgabefach fehlt
+      10: Verbrauchsmaterial fehlt
+      11: Ausgabefach fast voll
+      12: Ausgabefach voll
+      13: Papierfach leer
+      14: Wartung überfällig
+
+tables:
+  supplies:
+    label: Verbrauchsmaterial
+    columns:
+      colorant_index: {oid: 1.3.6.1.2.1.43.11.1.1.3, type: int}   # prtMarkerSuppliesColorantIndex
+      class:                                                      # prtMarkerSuppliesClass
+        oid: 1.3.6.1.2.1.43.11.1.1.4
+        type: int
+        map: {1: sonstiges, 3: Verbrauchsmaterial, 4: Auffangbehälter}
+      type:                                                       # prtMarkerSuppliesType
+        oid: 1.3.6.1.2.1.43.11.1.1.5
+        type: int
+        map:
+          1: sonstiges
+          2: unbekannt
+          3: Toner
+          4: Resttoner
+          5: Tinte
+          6: Tintenpatrone
+          7: Farbband
+          8: Resttinte
+          9: Trommel
+          10: Entwickler
+          11: Fixieröl
+          15: Fixiereinheit
+          16: Koronadraht
+          18: Reinigungseinheit
+          20: Transfereinheit
+          21: Tonerkassette
+          26: Papierabfall
+          32: Heftklammern
+      description: {oid: 1.3.6.1.2.1.43.11.1.1.6, type: string}  # prtMarkerSuppliesDescription
+      max_capacity: {oid: 1.3.6.1.2.1.43.11.1.1.8, type: int}    # prtMarkerSuppliesMaxCapacity
+      level: {oid: 1.3.6.1.2.1.43.11.1.1.9, type: int}           # prtMarkerSuppliesLevel
+  colorants:
+    label: Farben
+    columns:
+      value: {oid: 1.3.6.1.2.1.43.12.1.1.4, type: string}        # prtMarkerColorantValue
+
+web_ui:
+  url: "http://{ip}/"
+
+plugins:
+  - printer_mib
