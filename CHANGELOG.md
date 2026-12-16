@@ -4,6 +4,14 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/). Solange die H
 kommen neue Funktionen in die mittlere Stelle (0.**6**.0), reine Fehlerbehebungen in die letzte.
 Datenbank-Änderungen laufen beim Start automatisch – vorher legt PaperHawk eine Sicherung an.
 
+## 1.0.0 – 2026-12-16
+
+Erste stabile Version. Gegenüber 0.9.3 keine Änderungen an Funktion oder Datenbank.
+
+- Screenshots in der README auf den aktuellen Stand gebracht.
+- Anleitung für eigene Herstellerprofile als `docs/PROFILE.md`; `CONTRIBUTING.md` und
+  Vorlagen für Fehlermeldungen und Gerätewünsche.
+
 ## 0.9.3 – 2026-12-16
 
 ### Geändert

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fuuussiiidiel/paperhawk/actions/workflows/ci.yml"><img alt="Prüfung" src="https://github.com/fuuussiiidiel/paperhawk/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/fuuussiiidiel/PaperHawk/actions/workflows/ci.yml"><img alt="Prüfung" src="https://github.com/fuuussiiidiel/PaperHawk/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Lizenz: AGPL-3.0" src="https://img.shields.io/badge/Lizenz-AGPL--3.0-blue.svg"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB">
   <img alt="Oberfläche: React + Tailwind" src="https://img.shields.io/badge/Oberfl%C3%A4che-React%20%2B%20Tailwind-38BDF8">
@@ -83,9 +83,9 @@ Firmware-Update brauchen und welche gegen die Sicherheitsvorgaben verstoßen.
 <details>
 <summary>Weitere Ansichten</summary>
 
-| Netzsuche | Druckerliste | Kunden | Zugangsdaten | Handy |
-|---|---|---|---|---|
-| <img src="docs/screenshots/16-netzsuche.png" alt="Netzsuche mit gefundenen Druckern"> | <img src="docs/screenshots/04-druckerliste.png" alt="Druckerliste"> | <img src="docs/screenshots/09-kunden.png" alt="Kundenverwaltung"> | <img src="docs/screenshots/12-zugangsdaten.png" alt="Zugangsdaten"> | <img src="docs/screenshots/15-handy.png" alt="Ansicht auf dem Handy"> |
+| Netzsuche | Druckerliste | Kunden | Zugangsdaten | Zertifikate | Handy |
+|---|---|---|---|---|---|
+| <img src="docs/screenshots/16-netzsuche.png" alt="Netzsuche mit gefundenen Druckern"> | <img src="docs/screenshots/04-druckerliste.png" alt="Druckerliste"> | <img src="docs/screenshots/09-kunden.png" alt="Kundenverwaltung"> | <img src="docs/screenshots/12-zugangsdaten.png" alt="Zugangsdaten"> | <img src="docs/screenshots/17-zertifikate.png" alt="Eigene Zertifizierungsstelle und HTTPS"> | <img src="docs/screenshots/15-handy.png" alt="Ansicht auf dem Handy"> |
 
 </details>
 
@@ -120,7 +120,7 @@ Firmware-Dateien.
 Als `root`:
 
 ```bash
-git clone https://github.com/fuuussiiidiel/paperhawk.git /home/paperhawk/app
+git clone https://github.com/fuuussiiidiel/PaperHawk.git /home/paperhawk/app
 ```
 
 ```bash
@@ -147,7 +147,8 @@ eigentliche Sicherung des Servers ist Sache des Betreibers – was dazugehört, 
 - [Administratorhandbuch](docs/HANDBUCH.md) – **So funktioniert PaperHawk**, Kunden, Drucker, Zugangsdaten, Sicherheit, Benutzer, **Kennwort vergessen**, Sicherung, Fehlersuche, Begriffe
 - [Installation](deploy/README.md) – Server einrichten, Docker
 - [Sammler](deploy/collector/README.md) – Raspberry Pi oder Debian im Kundennetz einrichten und härten
-- [Entwicklung & Fahrplan](docs/ENTWICKLUNG.md) – Architektur, Profilformat, nächste Schritte
+- [Herstellerprofile](docs/PROFILE.md) – eigene Profile für weitere Hersteller und Modelle schreiben
+- [Mitmachen](CONTRIBUTING.md) – Fehler melden, Geräte und Profile beisteuern
 - REST-API: `/api/docs` auf der laufenden Installation (nach Anmeldung)
 
 ## Sicherheit
@@ -218,10 +219,11 @@ falls `snmpsim` installiert ist – zusätzlich über echtes UDP gegen einen SNM
 
 ## Fahrplan
 
-Der Weg zu 1.0 ist abgeschlossen (Lasttest, mehrere Server-Prozesse, PostgreSQL, HTTPS mit
-Umleitung und HSTS). Weitere verifizierte Geräte kommen nach und nach dazu. Danach u. a.
-Anmeldung über Active Directory/LDAP, NetBox-Anbindung, Passkeys. Stand im Detail:
-[docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md).
+Version 1.0 ist für den produktiven Einsatz gedacht. Als Nächstes geplant:
+
+- weitere am Gerät verifizierte Modelle (Epson, Brother Farbe) – Beiträge willkommen
+- Anmeldung über Active Directory/LDAP und Passkeys
+- Anbindung an NetBox
 
 ## Lizenz
 

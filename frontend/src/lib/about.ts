@@ -3,7 +3,7 @@ export const COPYRIGHT_HOLDER = "Sebastian Stangneth"
 export const COPYRIGHT_SINCE = 2026
 export const LICENSE_NAME = "GNU Affero General Public License v3 (AGPLv3)"
 export const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html"
-export const REPOSITORY_URL = "https://github.com/fuuussiiidiel/paperhawk"
+export const REPOSITORY_URL = "https://github.com/fuuussiiidiel/PaperHawk"
 
 export function copyrightLine(now = new Date()): string {
   const year = now.getFullYear()

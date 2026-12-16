@@ -133,13 +133,13 @@ Einmal ab- und wieder anmelden, damit die Gruppe greift.
 Den Code holen (das Repository ist öffentlich, ein Schlüssel ist nicht nötig):
 
 ```bash
-mkdir -p /opt/paperhawk-sammler/data && git clone https://github.com/fuuussiiidiel/paperhawk.git /opt/paperhawk-sammler/app
+mkdir -p /opt/paperhawk-sammler/data && git clone https://github.com/fuuussiiidiel/PaperHawk.git /opt/paperhawk-sammler/app
 ```
 
 Updates holt das Gerät später selbst aus diesem Repository – aber nur Stände, die auf dem Zweig
 `main` liegen, und nur vorwärts (siehe „Updates“). Ändern kann `main` allein der Betreiber des
 Repositorys. Geräte, die noch per Deploy Key klonen, laufen unverändert weiter; umstellen mit
-`git -C /opt/paperhawk-sammler/app remote set-url origin https://github.com/fuuussiiidiel/paperhawk.git && git -C /opt/paperhawk-sammler/app config --unset core.sshCommand`.
+`git -C /opt/paperhawk-sammler/app remote set-url origin https://github.com/fuuussiiidiel/PaperHawk.git && git -C /opt/paperhawk-sammler/app config --unset core.sshCommand`.
 
 Einrichten und bauen – der Container läuft als eigene Benutzer-ID, nicht als root:
 

@@ -1,0 +1,34 @@
+name: Gerät melden oder wünschen
+description: Ein Drucker liefert fehlende oder falsche Werte oder wird nicht erkannt.
+labels: [gerät]
+body:
+  - type: input
+    id: modell
+    attributes:
+      label: Hersteller und Modell
+      placeholder: z. B. Brother MFC-L8900CDW
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware des Druckers
+  - type: input
+    id: version
+    attributes:
+      label: PaperHawk-Version
+      placeholder: z. B. 1.0.0
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was fehlt oder stimmt nicht?
+      description: z. B. Füllstand fehlt, Seitenzähler falsch, Firmware „unbekannt“.
+    validations:
+      required: true
+  - type: textarea
+    id: aufzeichnung
+    attributes:
+      label: Aufzeichnung
+      description: >-
+        Sehr hilfreich: anonymisierte Aufzeichnung als Datei anhängen (Drucker → SNMP-Rohwerte →
+        „Aufzeichnung (anonymisiert)“, oder `paperhawk walk <IP>`). Bitte vorher kurz durchsehen; GitHub nimmt die Datei als .zip oder mit Endung .txt an.

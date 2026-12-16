@@ -37,14 +37,14 @@ chown -R deinbenutzer: /home/paperhawk
 Das Repository ist öffentlich, ein Schlüssel ist nicht nötig:
 
 ```bash
-git clone https://github.com/fuuussiiidiel/paperhawk.git /home/paperhawk/app
+git clone https://github.com/fuuussiiidiel/PaperHawk.git /home/paperhawk/app
 ```
 
 Bestehende Installationen, die noch per Deploy Key (`ssh://git@ssh.github.com:443/…`) klonen,
 laufen unverändert weiter. Umstellen auf HTTPS geht jederzeit:
 
 ```bash
-git -C /home/paperhawk/app remote set-url origin https://github.com/fuuussiiidiel/paperhawk.git && git -C /home/paperhawk/app config --unset core.sshCommand
+git -C /home/paperhawk/app remote set-url origin https://github.com/fuuussiiidiel/PaperHawk.git && git -C /home/paperhawk/app config --unset core.sshCommand
 ```
 
 Ordnerstruktur, `config.yaml`, `.env` (mit zufälligem Datenbank-Kennwort) und `docker-compose.yml`

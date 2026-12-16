@@ -1,0 +1,32 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie beschrieben.
+labels: [fehler]
+body:
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du getan, was hast du erwartet, was ist stattdessen passiert?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PaperHawk-Version
+      description: Steht unten in der Seitenleiste.
+      placeholder: z. B. 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Betroffener Bereich
+      options: [Server/Weboberfläche, Sammler, Abfrage eines Druckers, Benachrichtigungen, Installation/Update, Sonstiges]
+    validations:
+      required: true
+  - type: textarea
+    id: protokoll
+    attributes:
+      label: Protokoll
+      description: Ausschnitt aus `docker compose logs --tail 100` – bitte Adressen und Namen unkenntlich machen.
+      render: text

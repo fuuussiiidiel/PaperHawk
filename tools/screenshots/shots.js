@@ -31,6 +31,7 @@ const shot = async (p, name, full=false) => { await p.waitForTimeout(700); await
   await a.goto(B + '/admin/sicherheitsrichtlinien'); await shot(a, '11-sicherheitsrichtlinien');
   await a.goto(B + '/admin/zugangsdaten'); await shot(a, '12-zugangsdaten');
   await a.goto(B + '/admin/netzsuche'); await shot(a, '16-netzsuche');
+  await a.goto(B + '/admin/zertifikate'); await a.waitForTimeout(800); await shot(a, '17-zertifikate');
   // Kunden-Admin
   const s = await session(browser, 'schule.musterstadt'); await shot(s, '13-kundenadmin-dashboard');
   // dunkel
